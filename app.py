@@ -195,15 +195,30 @@ with col_graf1:
                 for _, row in df_sub.iterrows()
             ]
 
+            # fig.add_trace(
+            #     go.Scattermapbox(
+            #         lat=df_sub["latitude"],
+            #         lon=df_sub["longitude"],
+            #         mode="markers",
+            #         marker=dict(
+            #             size=marker_sizes[i],
+            #             color=colors[i],
+            #             opacity=0.8,
+            #         ),
+            #         name=f"{lim_inf} - {lim_sup}",
+            #         text=hover_text,
+            #         hoverinfo="text",
+            #     )
+            # )
             fig.add_trace(
-                go.Scattermapbox(
+                go.Scattermap(
                     lat=df_sub["latitude"],
                     lon=df_sub["longitude"],
                     mode="markers",
                     marker=dict(
                         size=marker_sizes[i],
                         color=colors[i],
-                        opacity=0.8,
+                        opacity=0.88,
                     ),
                     name=f"{lim_inf} - {lim_sup}",
                     text=hover_text,
@@ -221,10 +236,18 @@ with col_graf1:
             showlegend=True,
             legend=dict(title="Intervalo de Anúncios", traceorder="normal"),
             
-            mapbox=dict(
-                style="open-street-map",
-                zoom=9.5,
-                center=dict(lat=-22.9, lon=-43.45),
+            # uirevision="rio-map",  # Impede o reset da câmera ao atualizar
+            map=dict(
+                style="carto-positron", #"carto-darkmatter"
+                center=dict(lat=-22.92, lon=-43.40),
+                zoom=9.55,
+                # # Limita a visualização à região metropolitana do Rio (opcional, mas evita abrir o mapa-múndi)
+                # bounds=dict(
+                #     west=-43.80,
+                #     east=-43.00,
+                #     south=-23.25,
+                #     north=-22.60,
+                # ),
             ),
             height=500,
             margin={"r": 0, "t": 50, "l": 0, "b": 0},
